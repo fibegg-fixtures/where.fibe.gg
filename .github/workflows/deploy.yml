@@ -1,4 +1,4 @@
-name: Deploy where.fibe.gg
+name: Deploy where.fibe.gg redirect
 
 on:
   push:
@@ -10,7 +10,6 @@ permissions:
   pages: write
   id-token: write
 
-# Allow one concurrent deployment; let in-progress runs finish to avoid clobbering.
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -26,7 +25,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # index.html is the source of truth — no build step. Publish the repo as-is.
       - name: Upload pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
